@@ -2,7 +2,7 @@
 
 This branch is based on ChromaDB 1.5.9, upstream commit
 `11f3c7435e71024aa0a2b53710a28d3289d922d1`. It is a downstream patch,
-version `1.5.9+agent.3`, rather than an upstream ChromaDB release.
+version `1.5.9+agent.4`, rather than an upstream ChromaDB release.
 
 The patch addresses CVE-2026-45829 and CVE-2026-45833 by rejecting
 `trust_remote_code` in serialized SentenceTransformer configuration, including
@@ -89,3 +89,17 @@ segment crates. They use the same compile-time recursion limit (256) as
 the existing Python bindings; this does not change storage policies or
 runtime recursion. The Python extension passes a locked, offline Cargo
 check on Rust 1.92.0 and 1.95.0 with the pinned protobuf compiler.
+
+## 14 December 2026: compatible Rust lock refresh
+
+The +agent.4 wheel carries the same application code as +agent.3 apart
+from its version identity. Its Cargo lock selects the patched versions of
+rustix (1.1.6), serde_json (1.0.157), url (2.5.9), zstd (0.13.5) and
+zstd-safe (7.4.1). The new url version requires form_urlencoded 1.2.3.
+The zstd pairing preserves the existing zstd-sys 2.1.2 and native library.
+No Windows dependency selections or unrelated resolver changes are included.
+
+These compatible updates cover RustSec RUSTSEC-2026-0486, -0592, -0649,
+-0650 and -0659, and the compression advisories -0391 and -0395 through
+-0406. They do not resolve every finding. The earlier results above belong
+to their named revisions; the dependency checks are not a security waiver.
