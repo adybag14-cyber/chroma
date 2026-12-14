@@ -1,6 +1,6 @@
 [project]
 name = "chromadb"
-version = "1.5.9+agent.3"
+version = "1.5.9+agent.4"
 
 authors = [{ name = "Jeff Huber", email = "jeff@trychroma.com" }, { name = "Anton Troynikov", email = "anton@trychroma.com" }]
 description = "Chroma."
