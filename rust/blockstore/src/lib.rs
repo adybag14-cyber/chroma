@@ -1,3 +1,6 @@
+// Arrow 59 raises blockfile async layout depth above rustc's default of 128.
+#![recursion_limit = "256"]
+
 pub mod types;
 
 pub mod arrow;
