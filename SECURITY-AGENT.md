@@ -83,3 +83,9 @@ in the transitive SDK closure. This does not claim a fix for the four
 unscored orjson 3.13.0 reports; the PyPI release inventory does not list
 a corrected version at the time of this refresh. There are no new ignores.
 The October test counts above describe the older revision only.
+
+Arrow 59 increases async layout query depth in the blockstore, index and
+segment crates. They use the same compile-time recursion limit (256) as
+the existing Python bindings; this does not change storage policies or
+runtime recursion. The Python extension passes a locked, offline Cargo
+check on Rust 1.92.0 and 1.95.0 with the pinned protobuf compiler.
