@@ -2,7 +2,7 @@
 
 This branch is based on ChromaDB 1.5.9, upstream commit
 `11f3c7435e71024aa0a2b53710a28d3289d922d1`. It is a downstream patch,
-version `1.5.9+agent.2`, rather than an upstream ChromaDB release.
+version `1.5.9+agent.3`, rather than an upstream ChromaDB release.
 
 The patch addresses CVE-2026-45829 and CVE-2026-45833 by rejecting
 `trust_remote_code` in serialized SentenceTransformer configuration, including
@@ -68,3 +68,18 @@ The rebuilt Linux ABI3 wheel passed all 65 collection-boundary regressions,
 17 existing Rust-backend metadata/array round-trip cases, and HY Memory's 19
 focused store/SDK integration cases. The metadata checks exercise persistent
 and ephemeral native storage with the new PyO3 conversions.
+
+## 14 December 2026 dependency refresh
+
+The +agent.3 source retains the +agent.2 application patches. Its Cargo lock
+moves Arrow and Parquet together from 55.2.0 to 59.3.3. This removes the only
+dependency on thrift 0.17.0 (RUSTSEC-2026-0435); overriding thrift alone
+would not satisfy the old Parquet requirement. The prost-build dependency
+pulldown-cmark is updated to 0.13.6 (RUSTSEC-2026-0433).
+
+The Python package and standalone requirements now agree on minimum
+filelock 4.3.2, oauthlib 4.0.1 and OpenTelemetry 1.45.2. These are already
+in the transitive SDK closure. This does not claim a fix for the four
+unscored orjson 3.13.0 reports; the PyPI release inventory does not list
+a corrected version at the time of this refresh. There are no new ignores.
+The October test counts above describe the older revision only.
